@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purseonality – Crafting Your Statement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <button class="nav-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-logo" onclick="showPage('home')">Purseonality</div>
+  <div class="nav-right">
+    <button class="nav-icon-btn" onclick="showPage('wishlist')" aria-label="Wishlist">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      <span class="badge" id="wishlist-badge">0</span>
+    </button>
+    <button class="nav-icon-btn" onclick="showPage('cart')" aria-label="Cart">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span class="badge" id="cart-badge">0</span>
+    </button>
+    <!-- ✅ NEW: Login / Account button -->
+    <button class="nav-auth-btn" id="auth-nav-btn" onclick="openAuthModal('login')" aria-label="Login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      Login
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" onclick="toggleMobileMenu()">✕</button>
+  <div class="mobile-menu-logo">Purseonality</div>
+  <nav class="mobile-nav-links">
+    <a onclick="showPage('home');toggleMobileMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      Home
+    </a>
+    <a onclick="showPage('about');toggleMobileMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      About
+    </a>
+    <a onclick="showPage('purses');toggleMobileMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      Purses
+    </a>
+    <a onclick="showPage('weaves');toggleMobileMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      Weaves
+    </a>
+    <a onclick="showPage('contact');toggleMobileMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      Contact
+    </a>
+    <div class="mobile-menu-divider"></div>
+    <a onclick="showPage('wishlist');toggleMobileMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+      Wishlist
+    </a>
+    <a onclick="showPage('cart');toggleMobileMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      Cart
+    </a>
+    <a onclick="showPage('checkout');toggleMobileMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+      Checkout
+    </a>
+    <div class="mobile-menu-divider"></div>
+    <a onclick="openAuthModal('login');toggleMobileMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span id="mobile-auth-label">Login / Register</span>
+    </a>
+  </nav>
+  <div class="mobile-menu-footer">
+    <p>p.urse_onality</p>
+    <p>hello@purseonality.co.za</p>
+  </div>
+</div>
+<div class="mobile-overlay" id="mobile-overlay" onclick="toggleMobileMenu()"></div>
+
+<!-- ===== PAGES ===== -->
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Premium Quality Collections
+      </div>
+      <h1 class="hero-title">Crafting Your<br><span class="accent">Statement.</span></h1>
+      <p class="hero-desc">Curated collections of premium handbags and authentic, luxurious weaves that empower your style and confidence. Express your unique <strong>Purseonality</strong>.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('purses')">Shop Purses</button>
+        <button class="btn-outline" onclick="showPage('weaves')">Shop Weaves</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-img-wrap">
+        <img src="https://i.pinimg.com/736x/2e/dc/08/2edc08054294701ea427a9e5e493141b.jpg" alt="Premium handbags collection" />
+        <div class="hero-img-badge">New In</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="welcome-section">
+    <div class="welcome-text">
+      <h2>Hi, I'm <span class="accent">Wanga</span>. Welcome to Purseonality.</h2>
+      <p>I'd love to share the journey of how Purseonality began. As a student entrepreneur at the University of the Witwatersrand, I was driven by a passion to blend high-quality, fashionable accessories with a personal, accessible shopping experience. Every piece I select is something I would wear myself — and something that will make you feel unstoppable.</p>
+      <div class="welcome-actions">
+        <button class="btn-primary" onclick="showPage('purses')">Shop My Favourites</button>
+        <button class="btn-outline" onclick="showPage('contact')">Ask Me a Question</button>
+      </div>
+    </div>
+    <div class="welcome-badges">
+      <div class="badge-card">
+        <div class="badge-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
+        <h4>Made with Love</h4><p>Every piece hand-selected</p>
+      </div>
+      <div class="badge-card">
+        <div class="badge-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+        <h4>Premium Quality</h4><p>Finest materials only</p>
+      </div>
+      <div class="badge-card">
+        <div class="badge-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+        <h4>Free Shipping</h4><p>Across South Africa</p>
+      </div>
+      <div class="badge-card">
+        <div class="badge-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        <h4>100% Authentic</h4><p>Genuine products</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-section">
+    <div class="section-header">
+      <h2>Premium <span class="accent">Handbags</span> Collection</h2>
+      <p>Discover our carefully curated collection of luxury handbags.</p>
+    </div>
+    <div class="products-grid" id="home-purses-grid"></div>
+    <div class="section-footer"><button class="btn-primary" onclick="showPage('purses')">View All Purses</button></div>
+  </section>
+
+  <section class="featured-section alt-bg">
+    <div class="section-header">
+      <h2>Premium <span class="accent">Weaves</span> Collection</h2>
+      <p>Transform your look with our 100% virgin human hair collection.</p>
+    </div>
+    <div class="products-grid" id="home-weaves-grid"></div>
+    <div class="section-footer"><button class="btn-primary" onclick="showPage('weaves')">View All Weaves</button></div>
+  </section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="page-about" class="page">
+  <section class="about-hero">
+    <div class="about-hero-text">
+      <span class="section-label">Our Story</span>
+      <h1>Hi, I'm <span class="accent">Wanga</span>.</h1>
+      <h2>Welcome to Purseonality.</h2>
+      <p>I'd love to share the journey of how Purseonality began. As a student entrepreneur at the University of the Witwatersrand, I was driven by a passion to blend high-quality, fashionable accessories with a personal, accessible shopping experience.</p>
+      <p>What started as selling through Instagram DMs has grown into a full e-commerce platform — but the heart remains the same: helping young South African women find accessories that match their unique personality and style.</p>
+      <p>Every handbag and every weave is personally selected by me. I only stock what I love and what I'd wear myself.</p>
+      <button class="btn-primary" onclick="showPage('purses')">Shop My Favourites</button>
+    </div>
+    <div class="about-hero-img">
+      <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=500&q=80" alt="Wanga founder" />
+    </div>
+  </section>
+  <section class="values-section">
+    <h2>What We <span class="accent">Stand For</span></h2>
+    <div class="values-grid">
+      <div class="value-card"><div class="value-num">01</div><h3>Authenticity</h3><p>Every product we sell is 100% genuine.</p></div>
+      <div class="value-card"><div class="value-num">02</div><h3>Empowerment</h3><p>Fashion is a form of self-expression.</p></div>
+      <div class="value-card"><div class="value-num">03</div><h3>Accessibility</h3><p>Premium doesn't have to mean unaffordable.</p></div>
+      <div class="value-card"><div class="value-num">04</div><h3>Community</h3><p>We grow together with the women we serve.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- PURSES PAGE -->
+<div id="page-purses" class="page">
+  <section class="shop-hero">
+    <div class="shop-hero-content">
+      <h1>Premium <span class="accent">Handbags</span> Collection</h1>
+      <p>Each piece is selected for its timeless design and exceptional quality.</p>
+    </div>
+    <img src="https://i.pinimg.com/736x/2e/dc/08/2edc08054294701ea427a9e5e493141b.jpg" alt="Handbags" />
+  </section>
+  <section class="shop-section">
+    <div class="shop-filters">
+      <button class="filter-btn active" onclick="filterProducts('purses','all',this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('purses','featured',this)">Featured</button>
+      <button class="filter-btn" onclick="filterProducts('purses','under1000',this)">Under R1,000</button>
+      <button class="filter-btn" onclick="filterProducts('purses','over1000',this)">R1,000+</button>
+    </div>
+    <div class="products-grid" id="purses-grid"></div>
+  </section>
+</div>
+
+<!-- WEAVES PAGE -->
+<div id="page-weaves" class="page">
+  <section class="shop-hero">
+    <div class="shop-hero-content">
+      <h1>Premium <span class="accent">Weaves</span> Collection</h1>
+      <p>100% virgin human hair carefully sourced for quality and longevity.</p>
+    </div>
+    <img src="https://i.pinimg.com/736x/07/c6/74/07c674616c722ef98e3a29c0c689a1fd.jpg" alt="Hair weaves" />
+  </section>
+  <section class="shop-section">
+    <div class="shop-filters">
+      <button class="filter-btn active" onclick="filterProducts('weaves','all',this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('weaves','featured',this)">Featured</button>
+      <button class="filter-btn" onclick="filterProducts('weaves','straight',this)">Straight</button>
+      <button class="filter-btn" onclick="filterProducts('weaves','curly',this)">Curly</button>
+      <button class="filter-btn" onclick="filterProducts('weaves','wavy',this)">Wavy</button>
+    </div>
+    <div class="products-grid" id="weaves-grid"></div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="page-contact" class="page">
+  <section class="contact-section">
+    <div class="contact-header">
+      <h1>Let's <span class="accent">Connect</span></h1>
+      <p>Have questions about our products? Need styling advice? We'd love to hear from you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form-wrap">
+        <h3>Send us a message</h3>
+        <div class="form-group"><label>Name</label><input type="text" id="contact-name" placeholder="Your name" /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="contact-email" placeholder="your@email.com" /></div>
+        <div class="form-group"><label>Message</label><textarea id="contact-message" placeholder="How can we help you?" rows="5"></textarea></div>
+        <button class="btn-primary btn-full" onclick="sendMessage()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          Send Message
+        </button>
+      </div>
+      <div class="contact-info">
+        <h3>Get in touch</h3>
+        <div class="contact-info-list">
+          <div class="contact-info-item"><div class="contact-info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></div><span>p.urse_onality</span></div>
+          <div class="contact-info-item"><div class="contact-info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div><span>hello@purseonality.co.za</span></div>
+          <div class="contact-info-item"><div class="contact-info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56A16 16 0 0 0 16 16.61l1.62-1.62a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 24 17z"></path></svg></div><span>+27 76 890 3439</span></div>
+          <div class="contact-info-item"><div class="contact-info-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div><span>Johannesburg, South Africa</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- WISHLIST PAGE -->
+<div id="page-wishlist" class="page">
+  <section class="list-page-section">
+    <h1>My <span class="accent">Wishlist</span></h1>
+    <div id="wishlist-content"></div>
+  </section>
+</div>
+
+<!-- CART PAGE -->
+<div id="page-cart" class="page">
+  <section class="list-page-section">
+    <h1>My <span class="accent">Cart</span></h1>
+    <div id="cart-content"></div>
+  </section>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div id="page-checkout" class="page">
+  <section class="checkout-section">
+    <h1>Check<span class="accent">out</span></h1>
+    <div class="checkout-grid">
+      <div class="checkout-form">
+        <h3>Delivery Details</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" id="checkout-first" placeholder="First name" /></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="checkout-last" placeholder="Last name" /></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="checkout-email" placeholder="your@email.com" /></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="checkout-phone" placeholder="+27 ..." /></div>
+        <div class="form-group"><label>Address</label><input type="text" id="checkout-address" placeholder="Street address" /></div>
+        <div class="form-row">
+          <div class="form-group"><label>City</label><input type="text" id="checkout-city" placeholder="City" /></div>
+          <div class="form-group">
+            <label for="checkout-province">Province</label>
+            <select id="checkout-province">
+              <option>Gauteng</option><option>Western Cape</option><option>KwaZulu-Natal</option>
+              <option>Eastern Cape</option><option>Limpopo</option><option>Mpumalanga</option>
+              <option>North West</option><option>Free State</option><option>Northern Cape</option>
+            </select>
+          </div>
+        </div>
+        <h3 style="margin-top:2rem">Payment Method</h3>
+        <div class="payment-options">
+          <label class="payment-opt"><input type="radio" name="payment" value="card" checked /><div class="payment-opt-content"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>Credit/Debit Card</div></label>
+          <label class="payment-opt"><input type="radio" name="payment" value="snapscan" /><div class="payment-opt-content"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>SnapScan</div></label>
+          <label class="payment-opt"><input type="radio" name="payment" value="zapper" /><div class="payment-opt-content"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>Zapper</div></label>
+        </div>
+        <div id="card-fields">
+          <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" id="card-num" oninput="formatCard(this)" /></div>
+          <div class="form-row">
+            <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5" /></div>
+            <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="3" /></div>
+          </div>
+        </div>
+        <button class="btn-primary btn-full" onclick="placeOrder()" style="margin-top:1.5rem">Place Order – Pay with PayFast</button>
+      </div>
+      <div class="checkout-summary">
+        <h3>Order Summary</h3>
+        <div id="checkout-items"></div>
+        <div class="order-totals">
+          <div class="total-row"><span>Subtotal</span><span id="checkout-subtotal">R 0</span></div>
+          <div class="total-row"><span>Shipping</span><span class="accent">Free</span></div>
+          <div class="total-row total-final"><span>Total</span><span id="checkout-total">R 0</span></div>
+        </div>
+        <div class="discount-row">
+          <input type="text" id="discount-input" placeholder="Discount code" />
+          <button onclick="applyDiscount()">Apply</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="product-modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeProductModal()">✕</button>
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal-overlay" id="order-modal" onclick="closeOrderModal()">
+  <div class="modal-box modal-success">
+    <div class="success-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+    <h2>Order Placed! 🎉</h2>
+    <p>Thank you for your purchase. Your order will be delivered within 3–5 business days.</p>
+    <button class="btn-primary" onclick="closeOrderModal();showPage('home')">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- ✅ NEW: AUTH MODAL (Login / Register) -->
+<div class="modal-overlay" id="auth-modal" onclick="if(event.target===this)closeAuthModal()">
+  <div class="modal-box auth-modal-box">
+    <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    <div class="auth-modal-header">
+      <div class="auth-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      </div>
+      <h2>Purseonality</h2>
+      <p>Your premium fashion destination</p>
+    </div>
+    <div class="auth-tabs">
+      <button id="auth-tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Log In</button>
+      <button id="auth-tab-register" class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+    </div>
+    <div id="auth-error" class="auth-error" style="display:none"></div>
+
+    <!-- LOGIN FORM -->
+    <div id="auth-form-login">
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" id="auth-email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="auth-password" placeholder="••••••••"
+          onkeydown="if(event.key==='Enter')authLogin()" />
+      </div>
+      <button id="auth-login-btn" class="btn-primary btn-full" style="margin-top:0.5rem" onclick="authLogin()">Log In</button>
+      <p class="auth-switch">Don't have an account? <a onclick="switchAuthTab('register')">Create one</a></p>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="auth-form-register" style="display:none">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="auth-name" placeholder="Your full name" />
+      </div>
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" id="auth-email-reg" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="auth-password-reg" placeholder="At least 6 characters" />
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="auth-confirm" placeholder="Repeat your password"
+          onkeydown="if(event.key==='Enter')authRegister()" />
+      </div>
+      <button id="auth-register-btn" class="btn-primary btn-full" style="margin-top:0.5rem" onclick="authRegister()">Create Account</button>
+      <p class="auth-switch">Already have an account? <a onclick="switchAuthTab('login')">Log in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ NEW: APP DOWNLOAD BANNER (shown after login) -->
+<div id="app-download-banner" class="app-download-banner" style="display:none">
+  <div class="app-banner-content">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+    <span>Get the full experience on our mobile app!</span>
+    <a href="#" class="app-banner-btn" onclick="showToast('Coming soon to the Play Store! 🎉');return false">Download App</a>
+    <button class="app-banner-close" onclick="document.getElementById('app-download-banner').style.display='none'">✕</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Purseonality</div>
+      <p>Premium handbags and authentic human hair weaves. Crafting your statement since 2023.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('about')">About</a>
+      <a onclick="showPage('purses')">Purses</a>
+      <a onclick="showPage('weaves')">Weaves</a>
+      <a onclick="showPage('contact')">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a onclick="showPage('cart')">Cart</a>
+      <a onclick="showPage('wishlist')">Wishlist</a>
+      <a onclick="showPage('checkout')">Checkout</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>p.urse_onality</p>
+      <p>hello@purseonality.co.za</p>
+      <p>+27 76 890 3439</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Made with ❤️ in South Africa</span>
+    <span>2026 Purseonality. All rights reserved.</span>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ===== FIREBASE SETUP ===== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBT9misSz-kgaTT-dqBp03FZjNtpuGmxp0",
+    authDomain: "purseonality-48dc2.firebaseapp.com",
+    projectId: "purseonality-48dc2",
+    storageBucket: "purseonality-48dc2.firebasestorage.app",
+    messagingSenderId: "751971356662",
+    appId: "1:751971356662:web:4b96b309088506ca5141d7"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  window.db = db;
+  window.auth = auth;
+
+  console.log("✅ Firebase connected:", app.name);
+
+  // Load auth module after Firebase is ready
+  const { default: _ } = await import('./js/auth.js').catch(e => console.error('Auth load error:', e)) || {};
+</script>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
